@@ -1,0 +1,60 @@
+entities:
+  - identifier: Repository
+    title: GitHub Repository
+    properties:
+      - name: name
+        type: string
+      - name: url
+        type: string
+      - name: owner
+        type: string
+      - name: stars
+        type: number
+      - name: forks
+        type: number
+  - identifier: PullRequest
+    title: GitHub Pull Request
+    properties:
+      - name: status
+        type: string
+        enum:
+          - open
+          - closed
+          - merged
+      - name: created_at
+        type: string
+      - name: merged_at
+        type: string
+    relations:
+      - name: repository
+        target: Repository
+        cardinality: one
+  - identifier: Issue
+    title: GitHub Issue
+    properties:
+      - name: status
+        type: string
+        enum:
+          - open
+          - closed
+      - name: created_at
+        type: string
+      - name: closed_at
+        type: string
+    relations:
+      - name: repository
+        target: Repository
+        cardinality: one
+  - identifier: File
+    title: Repository File
+    properties:
+      - name: path
+        type: string
+      - name: size
+        type: number
+    relations:
+      - name: repository
+        target: Repository
+        cardinality: one
+
+
